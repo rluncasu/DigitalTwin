@@ -1,0 +1,36 @@
+# MLX LoRA Fine-Tuning Configuration for Qwen3-Coder-30B-A3B Digital Twin
+# This config is used with: mlx_lm.lora --config train_config.yaml
+
+# Model path (MLX format on external SSD)
+model: "/Volumes/Echo13SSD/lmstudio/dealignai/Qwen3.5-VL-35B-A3B-4bit-MLX-CRACK"
+
+# Training data paths
+data: "/Users/raduluncasu/Projects/__personal/DigitalTwin"
+train: "train.jsonl"
+valid: "valid.jsonl"
+
+# LoRA hyperparameters
+lora_layers: 8          # Number of layers to apply LoRA to (more = better quality, more VRAM)
+lora_rank: 8             # LoRA rank, 8 is a good balance for this task
+lora_scale: 16.0         # LoRA alpha / scaling factor
+
+# Training hyperparameters  
+learning_rate: 1e-5      # Conservative LR for fine-tuning
+batch_size: 1            # Batch size (keep at 1 for memory efficiency on Mac)
+iters: 600               # Total training iterations (we have ~40 examples, ~15 epochs)
+val_batches: 3           # Number of validation batches
+steps_per_report: 10     # Report loss every N steps
+steps_per_eval: 50       # Evaluate every N steps
+save_every: 100          # Save adapter checkpoint every N steps
+
+# Adapter output directory
+adapter_path: "/Users/raduluncasu/Projects/__personal/DigitalTwin/adapters"
+
+# Max sequence length
+max_seq_length: 2048
+
+# Gradient checkpointing to save memory
+grad_checkpoint: true
+
+# Seed for reproducibility
+seed: 42
