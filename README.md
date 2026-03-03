@@ -29,6 +29,7 @@ python fuse_model.py      # pick adapter → fuse into base model for LM Studio
 | Test adapter in chat | `test_twin.py` |
 | Fuse adapter into base | `fuse_model.py` |
 | LoRA weights & config | `adapters/` |
+| Train on Colab (Unsloth) + convert to MLX | [Colab/](Colab/) — notebook, README, `convert_to_mlx.sh` |
 
 ## Full guide
 
